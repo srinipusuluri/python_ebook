@@ -5,6 +5,16 @@
 
 This repository accompanies the *Python Masterclass: Complete 38-Lesson E-Book*. It organizes the lesson code examples and project starting points into a reproducible, beginner-friendly source tree.
 
+## About the book
+
+**Python Masterclass – Complete 38-Lesson E-Book** by Srinivasa Pusuluri is a 56-page guide that takes you from the basics of Python to enterprise AI agents. It brings topics that are often taught separately, such as core Python, APIs, databases, machine learning, RAG, MCP and agents, into one connected learning path.
+
+📘 **[Read the e-book (PDF)](https://github.com/srinipusuluri/python_ebook/blob/main/docs/Python_Masterclass_Complete_38_Lesson_EBook_revised.pdf)**
+
+**Who it is for:** learners, developers, architects, Salesforce professionals and technology practitioners who want to move from Python basics to practical AI engineering.
+
+**What each lesson includes:** learning objectives, core concepts, Python examples, a hands-on project, knowledge-check questions and homework. The examples use business scenarios involving CRM platforms, databases, cloud storage, knowledge bases and APIs.
+
 ## Curriculum
 
 | Phase | Lessons | Coverage |
