@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>python_ebook - Security Compliance Report</title>
+<style>
+:root{--bg:#fff;--fg:#1d2230;--mut:#5b6475;--line:#dde1e8;--card:#f6f7f9;
+--crit:#7a0b1c;--high:#b3261e;--med:#b86200;--low:#2f6db5;--info:#5b6475;
+--pass:#1e7a3c;--fail:#b3261e;--part:#b86200;--na:#6b7280;--nc:#6b4fa3}
+@media (prefers-color-scheme:dark){:root{--bg:#14161b;--fg:#e6e8ee;--mut:#a1a8b8;--line:#2c313c;--card:#1c1f26;
+--crit:#ff7b8a;--high:#ff8a80;--med:#ffb454;--low:#7fb2ff;--info:#a1a8b8;--pass:#6fd08c;--fail:#ff8a80;--part:#ffb454;--na:#a1a8b8;--nc:#c3a8ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.05rem;margin:0 0 6px}
+p,li{max-width:78ch}.mut{color:var(--mut)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{background:var(--card);padding:1px 4px;border-radius:4px;word-break:break-word}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-x:auto;white-space:pre}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:.92rem}
+nav a{color:var(--low)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card)}
+.tile b{display:block;font-size:1.5rem;line-height:1.2}.tile span{font-size:.85rem;color:var(--mut)}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--card);position:sticky;top:0}
+.b{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:600;color:#fff;white-space:nowrap}
+.critical{background:var(--crit)}.high{background:var(--high)}.medium{background:var(--med)}.low{background:var(--low)}.info{background:var(--info)}
+.Pass{background:var(--pass)}.Fail{background:var(--fail)}.Partial{background:var(--part)}.NA{background:var(--na)}.NC{background:var(--nc)}
+@media (prefers-color-scheme:dark){.b{color:#111}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.filters label{border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;user-select:none;font-size:.88rem}
+.finding{border:1px solid var(--line);border-left:5px solid var(--info);border-radius:8px;padding:12px 14px;margin:12px 0}
+.finding[data-sev=medium]{border-left-color:var(--med)}.finding[data-sev=low]{border-left-color:var(--low)}
+.finding[data-sev=high]{border-left-color:var(--high)}.finding[data-sev=critical]{border-left-color:var(--crit)}
+dl{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:4px 12px;margin:8px 0 0}
+dt{font-weight:600;color:var(--mut)}dd{margin:0;min-width:0}
+@media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}th,td{padding:6px 5px}}
+ol.plan li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Security &amp; Compliance Audit: <code>srinipusuluri/python_ebook</code></h1>
+<p class="mut">Audit date: 12 December 2026 · Scope: default branch <code>main</code> (only branch) and the full git history (3 commits: <code>4fc7a50</code>, <code>29f336a</code>, <code>c149ea4</code>), including <code>lessons/</code>, <code>capstone/</code>, <code>docs/</code> and the PDF e-book · Prepared for the repository author.</p>
+<nav>
+<a href="#posture">Posture</a><a href="#controls">Controls</a><a href="#findings">Findings</a><a href="#plan">Remediation plan</a><a href="#good">What is already good</a><a href="#method">Method &amp; limits</a>
+</nav>
+</header>
+
+<section id="posture">
+<h2>1. Overall compliance posture</h2>
+<div class="box">
+<p><strong>Moderate. There are no critical or high-severity issues.</strong> No secrets were found in the files or in the history. GitHub secret scanning and push protection are on. The teaching code avoids the classic dangerous patterns: SQL is parameterised, there is no <code>eval</code>, <code>exec</code>, pickle or <code>shell=True</code>, HTTP calls have timeouts and TLS verification is left on. The sample data is fictional.</p>
+<p>Most of the gaps are in <strong>governance and supply chain</strong>. There is no LICENSE file, so readers have no legal right to reuse the code. Dependabot alerts are off. Dependencies have only minimum versions, with no lock file. There is no SECURITY.md, and <code>main</code> has no branch protection. Two copyable examples also teach patterns that work against the book's own advice: a bearer token placeholder hardcoded in source (Lesson 19), and a Dockerfile that runs as root and copies the whole project, <code>.env</code> included, into the image (Lesson 28). Both examples also appear in the PDF. All of these can be fixed in a few hours.</p>
+</div>
+<p><strong>What I assessed against:</strong> OWASP Top 10 (2021) categories, where they apply; CWE identifiers for specific weaknesses; OWASP Top 10 for LLM Applications (2025), only for the agent example; and common open-source repository practice (GitHub community standards, OpenSSF-style supply-chain basics such as pinning, vulnerability alerting, branch protection and a security policy). <strong>This is not a formal certification or attestation.</strong> It is a best-effort technical review of one point in time.</p>
+<div class="tiles" aria-label="Finding counts by severity">
+<div class="tile"><b>0</b><span>Critical</span></div>
+<div class="tile"><b>0</b><span>High</span></div>
+<div class="tile"><b>5</b><span>Medium</span></div>
+<div class="tile"><b>7</b><span>Low</span></div>
+<div class="tile"><b>5</b><span>Info</span></div>
+</div>
+<div class="tiles" aria-label="Control status counts">
+<div class="tile"><b>13</b><span>Pass</span></div>
+<div class="tile"><b>8</b><span>Fail</span></div>
+<div class="tile"><b>6</b><span>Partial</span></div>
+<div class="tile"><b>2</b><span>Not applicable</span></div>
+<div class="tile"><b>2</b><span>Not checked</span></div>
+</div>
+</section>
+
+<section id="controls">
+<h2>2. Control-by-control assessment</h2>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Control</th><th>Benchmark</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td colspan="5"><strong>Secrets and credentials</strong></td></tr>
+<tr><td>C1</td><td>No secrets in current files</td><td>CWE-798, A07</td><td><span class="b Pass">Pass</span></td><td>Pattern scan (OpenAI <code>sk-</code>, AWS <code>AKIA</code>, GitHub <code>ghp_</code>/<code>github_pat_</code>, Slack, Google, private keys, Salesforce IDs, <code>key=/secret=/password=/token=</code>) and manual reading of every <code>.py</code> and README file: nothing found.</td></tr>
+<tr><td>C2</td><td>No secrets in git history</td><td>CWE-798, CWE-540</td><td><span class="b Pass">Pass</span></td><td>Same scan over <code>git log -p --all</code> for all 3 commits. No files were ever deleted, so nothing is hidden in removed blobs.</td></tr>
+<tr><td>C3</td><td><code>.env</code> excluded; example env has no values</td><td>Repo hygiene</td><td><span class="b Pass">Pass</span></td><td><code>.gitignore</code> lists <code>.env</code>. <code>.env.example</code> has blank <code>OPENAI_API_KEY=</code>, <code>SALESFORCE_*=</code> and a local SQLite URL.</td></tr>
+<tr><td>C4</td><td>Secret scanning and push protection</td><td>GitHub security features</td><td><span class="b Pass">Pass</span></td><td>API: <code>secret_scanning: enabled</code>, <code>push_protection: enabled</code>, 0 alerts. (Non-provider patterns and validity checks are disabled.)</td></tr>
+<tr><td>C5</td><td>Examples handle secrets the way the text teaches</td><td>CWE-798</td><td><span class="b Partial">Partial</span></td><td>Lesson 34 reads <code>os.environ["OPENAI_API_KEY"]</code> (good). Lesson 19 hardcodes <code>"Bearer YOUR_TOKEN"</code> in source. See F4.</td></tr>
+<tr><td colspan="5"><strong>Personal data</strong></td></tr>
+<tr><td>C6</td><td>No real personal data in sample data</td><td>GDPR-style data minimisation (informal)</td><td><span class="b Pass">Pass</span></td><td>Names (Asha, Ben, Carlos, Mia, Noah), <code>support@example.com</code> and the 555-prefix phone number are fictional or reserved values.</td></tr>
+<tr><td>C7</td><td>Commit metadata free of personal email addresses</td><td>Repo hygiene</td><td><span class="b Fail">Fail</span></td><td>Two personal addresses appear as commit author emails. See F8.</td></tr>
+<tr><td>C8</td><td>Document metadata free of personal data</td><td>Repo hygiene</td><td><span class="b Pass">Pass</span></td><td>PDF Info: Author "Python Masterclass", Producer ReportLab; no XMP stream; no forms or JavaScript. The C2PA manifest holds AI-provenance data, not personal data (F13). The author bio and photo are deliberate (F14).</td></tr>
+<tr><td colspan="5"><strong>Insecure code patterns (lessons, capstone, PDF)</strong></td></tr>
+<tr><td>C9</td><td>Injection: SQL, OS command, code</td><td>A03; CWE-89/78/94/95</td><td><span class="b Pass">Pass</span></td><td>Lesson 20 uses <code>?</code> placeholders, and its README says why. No <code>eval</code>/<code>exec</code>/<code>os.system</code>/<code>subprocess</code>/<code>shell=True</code> anywhere.</td></tr>
+<tr><td>C10</td><td>Unsafe deserialisation</td><td>A08; CWE-502</td><td><span class="b Pass">Pass</span></td><td>Only <code>json.loads</code>. No <code>pickle</code>, <code>marshal</code> or <code>yaml.load</code>.</td></tr>
+<tr><td>C11</td><td>Cryptography and security randomness</td><td>A02; CWE-327/338</td><td><span class="b NA">N/A</span></td><td>No crypto, hashing or token generation. <code>np.random.default_rng(42)</code> and <code>random_state=42</code> are used for reproducible data science, not security.</td></tr>
+<tr><td>C12</td><td>TLS verification and network timeouts</td><td>A02/A05; CWE-295, CWE-400</td><td><span class="b Pass">Pass</span></td><td>No <code>verify=False</code>. Every <code>requests</code>/<code>httpx</code> call sets a timeout (Lessons 19, 22, 23).</td></tr>
+<tr><td>C13</td><td>Path traversal and temporary files</td><td>A01; CWE-22, CWE-377</td><td><span class="b Pass">Pass</span></td><td>Only fixed relative filenames. No temp files and no user-supplied paths.</td></tr>
+<tr><td>C14</td><td>Access control in API and agent examples</td><td>A01; LLM06</td><td><span class="b Partial">Partial</span></td><td>The capstone and the READMEs clearly require authentication and authorisation. The Lesson 33 and 38 code has none and says so only partly. See F10, F11.</td></tr>
+<tr><td>C15</td><td>Secure deployment configuration in samples</td><td>A05; CWE-250, CWE-538</td><td><span class="b Fail">Fail</span></td><td>The Lesson 28 Dockerfile runs as root and uses <code>COPY . .</code> with no <code>.dockerignore</code>. See F3.</td></tr>
+<tr><td>C16</td><td>Logging without leaking sensitive data</td><td>A09; CWE-532</td><td><span class="b Pass">Pass</span></td><td>Lesson 25 uses parameterised <code>logger.info("...%s", id)</code> and logs no secrets. The PDF checklist warns against logging secrets and personal data.</td></tr>
+<tr><td colspan="5"><strong>Dependencies and supply chain</strong></td></tr>
+<tr><td>C17</td><td>Dependencies pinned or locked</td><td>A06/A08; OpenSSF pinned dependencies</td><td><span class="b Fail">Fail</span></td><td>All <code>requirements/*.txt</code> entries use <code>&gt;=</code> lower bounds only (except <code>mcp[cli]&gt;=1.0,&lt;2</code>). No lock file and no hashes. See F5.</td></tr>
+<tr><td>C18</td><td>Dependency vulnerability alerting</td><td>A06</td><td><span class="b Fail">Fail</span></td><td>API: Dependabot alerts disabled (HTTP 403 "disabled for this repository"), <code>vulnerability-alerts</code> 404, Dependabot security updates disabled. See F2.</td></tr>
+<tr><td>C19</td><td>No known-vulnerable package versions</td><td>A06</td><td><span class="b NC">Not checked</span></td><td>No advisory scanner (pip-audit, osv-scanner) was installed, and I did not query advisory databases. Because only minimum versions are given, a fresh install normally picks the latest releases.</td></tr>
+<tr><td>C20</td><td>CI workflow hardening</td><td>OpenSSF token permissions / pinned actions</td><td><span class="b NA">N/A</span></td><td>There is no <code>.github/workflows</code>. Repository Actions settings: all actions allowed, SHA pinning not required, default token permissions <code>read</code> (F16).</td></tr>
+<tr><td>C21</td><td>Binary files reviewed</td><td>Repo hygiene</td><td><span class="b Pass">Pass</span></td><td>The only binary is the 720 KB PDF (56 pages): no JavaScript, OpenAction, Launch, forms or XFA. 11 links, all to official documentation sites. One embedded file, a C2PA provenance manifest (F13). One raster image, the author photo.</td></tr>
+<tr><td>C22</td><td>Install instructions accurate and from a trusted source</td><td>Repo hygiene</td><td><span class="b Partial">Partial</span></td><td>Installs come from PyPI through a venv (good). But the README clone URL points to a different repository, <code>python2027</code> (F9).</td></tr>
+<tr><td colspan="5"><strong>Licensing and governance</strong></td></tr>
+<tr><td>C23</td><td>LICENSE present</td><td>GitHub community standards</td><td><span class="b Fail">Fail</span></td><td>No LICENSE file. API <code>licenseInfo: null</code>. Community profile health is 28%. See F1.</td></tr>
+<tr><td>C24</td><td>Third-party content attribution and provenance</td><td>Repo hygiene</td><td><span class="b Partial">Partial</span></td><td>No third-party code is vendored, and the scikit-learn dataset is loaded from the library, not redistributed. But the PDF carries an AI-generation manifest with no disclosure, and the author photo shows third-party branding in the background (F13, F14).</td></tr>
+<tr><td>C25</td><td>Security policy and private vulnerability reporting</td><td>GitHub community standards</td><td><span class="b Fail">Fail</span></td><td>No SECURITY.md. API <code>private-vulnerability-reporting: enabled=false</code>. See F6.</td></tr>
+<tr><td>C26</td><td><code>.gitignore</code> coverage</td><td>Repo hygiene</td><td><span class="b Partial">Partial</span></td><td>Covers <code>.env</code>, venvs, <code>*.db</code>, <code>chroma_db/</code>. Missing <code>.env.*</code>, key files, and the files lessons generate. See F12.</td></tr>
+<tr><td>C27</td><td>Default branch protection</td><td>OpenSSF branch protection</td><td><span class="b Fail">Fail</span></td><td>API: "Branch not protected" (404). Rulesets: <code>[]</code>. See F7.</td></tr>
+<tr><td>C28</td><td>Static analysis / code scanning</td><td>OpenSSF SAST</td><td><span class="b Fail">Fail</span></td><td>Code scanning API: "no analysis found". No CI to run linters or tests (F16).</td></tr>
+<tr><td>C29</td><td>Signed and attributable commits</td><td>Repo hygiene</td><td><span class="b Partial">Partial</span></td><td><code>c149ea4</code> verified (web UI). <code>4fc7a50</code> and <code>29f336a</code> unsigned, and their author email is not linked to a GitHub account.</td></tr>
+<tr><td>C30</td><td>Wiki editing restricted to collaborators</td><td>Repo hygiene</td><td><span class="b NC">Not checked</span></td><td>Wiki is enabled. The "restrict editing to collaborators" setting is not exposed by the REST API.</td></tr>
+<tr><td>C31</td><td>Access: collaborators, deploy keys, webhooks, Actions secrets</td><td>Least privilege</td><td><span class="b Pass">Pass</span></td><td>One collaborator (owner, admin). 0 deploy keys, 0 webhooks, 0 Actions secrets, 0 releases, 1 branch.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="findings">
+<h2>3. Findings</h2>
+<p class="mut">Severity reflects risk to the repository and to readers who copy the examples. Personal values are masked.</p>
+<div class="filters" id="filters">
+<label><input type="checkbox" value="medium" checked> Medium (5)</label>
+<label><input type="checkbox" value="low" checked> Low (7)</label>
+<label><input type="checkbox" value="info" checked> Info (5)</label>
+</div>
+
+<article class="finding" data-sev="medium" id="F1">
+<h3><span class="b medium">Medium</span> F1. No licence: readers have no legal right to reuse the code or the book</h3>
+<dl>
+<dt>Location</dt><dd>Repository root (no <code>LICENSE</code>); <code>docs/*.pdf</code> (no copyright or licence page)</dd>
+<dt>Evidence</dt><dd><code>gh repo view</code> → <code>"licenseInfo": null</code>. Community profile → <code>license: null</code>. The PDF text has no copyright or licence statement.</dd>
+<dt>Risk</dt><dd>On a public repository with no licence, default copyright applies. Learners and companies cannot lawfully copy the starter code into their projects, contributions have no licence terms, and the book's terms of use are unstated. Many organisations block unlicensed code.</dd>
+<dt>Fix</dt><dd>Add a <code>LICENSE</code>. A common split is a permissive licence (MIT or Apache-2.0) for <code>lessons/</code>, <code>capstone/</code> and <code>tests/</code>, plus a separate licence for <code>docs/</code> and the PDF (for example CC BY-NC-ND 4.0, or an explicit "All rights reserved"). State the split in the README and add a copyright and licence line to the PDF front matter.</dd>
+</dl></article>
+
+<article class="finding" data-sev="medium" id="F2">
+<h3><span class="b medium">Medium</span> F2. Dependabot alerts and security updates are disabled</h3>
+<dl>
+<dt>Location</dt><dd>Repository settings → Code security</dd>
+<dt>Evidence</dt><dd><code>GET /dependabot/alerts</code> → 403 "Dependabot alerts are disabled for this repository". <code>security_and_analysis.dependabot_security_updates: disabled</code>. <code>automated-security-fixes: enabled=false</code>.</dd>
+<dt>Risk</dt><dd>OWASP A06 (Vulnerable and Outdated Components). The repository depends on fast-moving packages (openai, langchain, chromadb, fastapi, mcp). You will not be told when a version range starts to include a vulnerable release.</dd>
+<dt>Fix</dt><dd>Turn on Dependency graph, Dependabot alerts and Dependabot security updates. Add <code>.github/dependabot.yml</code> with the <code>pip</code> ecosystem for <code>/requirements</code>.</dd>
+</dl></article>
+
+<article class="finding" data-sev="medium" id="F3">
+<h3><span class="b medium">Medium</span> F3. Sample Dockerfile runs as root and can bake <code>.env</code> into the image</h3>
+<dl>
+<dt>Location</dt><dd><code>lessons/28-packaging-and-deployment/lesson.py</code> lines 4–10 (commit <code>4fc7a50</code>); the same text is on PDF page 38</dd>
+<dt>Evidence</dt><dd><pre># FROM python:3.12-slim
+# WORKDIR /app
+# COPY requirements.txt .
+# RUN pip install --no-cache-dir -r requirements.txt
+# COPY . .
+# EXPOSE 8000
+# CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</pre>
+The repository has no <code>.dockerignore</code>, and the README tells readers to create <code>.env</code> in the project root.</dd>
+<dt>Risk</dt><dd>CWE-250 (execution with unnecessary privileges) and CWE-538 (sensitive information in an externally accessible file), OWASP A05. A reader who copies this pattern gets a container that runs as root. <code>COPY . .</code> also copies <code>.env</code>, <code>crm.db</code> and <code>.git</code> into image layers, where anyone who pulls the image can read them. The same lesson then correctly shows <code>--env-file .env</code>, which makes copying the file unnecessary.</dd>
+<dt>Fix</dt><dd>Teach a hardened version and update the PDF:
+<pre>FROM python:3.12-slim   # optionally pin by digest
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app/ ./app/
+RUN useradd --create-home appuser
+USER appuser
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</pre>
+Also show a <code>.dockerignore</code> containing <code>.env*</code>, <code>*.db</code>, <code>.git</code>, <code>.venv</code> and <code>__pycache__</code>.</dd>
+</dl></article>
+
+<article class="finding" data-sev="medium" id="F4">
+<h3><span class="b medium">Medium</span> F4. Lesson 19 teaches putting a bearer token directly in source</h3>
+<dl>
+<dt>Location</dt><dd><code>lessons/19-apis-and-json/lesson.py</code> line 6 (commit <code>4fc7a50</code>); PDF page 26</dd>
+<dt>Evidence</dt><dd><pre>headers = {&quot;Authorization&quot;: &quot;Bearer YOUR_TOKEN&quot;}</pre>
+The lesson README says "Store secrets outside source code", but the runnable example invites readers to paste a real token into the <code>.py</code> file. <code>.gitignore</code> cannot protect a token pasted there.</dd>
+<dt>Risk</dt><dd>CWE-798 (hard-coded credentials), OWASP A07. Beginners copy what the code shows, not what the prose says, and may commit and push live tokens. This is not a labelled counter-example; it is the main code path.</dd>
+<dt>Fix</dt><dd>Follow the Lesson 34 pattern: <code>token = os.environ[&quot;CRM_API_TOKEN&quot;]</code> (or <code>python-dotenv</code>, already in <code>base.txt</code>), add <code>CRM_API_TOKEN=</code> to <code>.env.example</code>, and update the PDF.</dd>
+</dl></article>
+
+<article class="finding" data-sev="medium" id="F5">
+<h3><span class="b medium">Medium</span> F5. Dependencies are not pinned and there is no lock file or hashes</h3>
+<dl>
+<dt>Location</dt><dd><code>requirements/base.txt</code>, <code>data-science.txt</code>, <code>ai-engineering.txt</code></dd>
+<dt>Evidence</dt><dd>For example <code>openai&gt;=1.40</code>, <code>langchain&gt;=0.2</code>, <code>chromadb&gt;=0.5</code>, <code>fastapi&gt;=0.110</code>: open-ended across major versions. Only <code>mcp[cli]&gt;=1.0,&lt;2</code> has an upper bound. The root README says to "pin a compatible SDK version as shown in the lesson README", but <code>lessons/37-mcp-servers/README.md</code> shows no pin.</dd>
+<dt>Risk</dt><dd>OWASP A06/A08 (software and data integrity). Each reader installs a different, unreviewed set of versions. A future major release, or a compromised upstream release, is installed automatically. Book examples that depend on API shape (OpenAI Responses API, LangGraph, FastMCP v1) will break silently.</dd>
+<dt>Fix</dt><dd>Keep the human-readable <code>.in</code> files with compatible ranges (for example <code>openai&gt;=1.40,&lt;2</code>), and publish tested lock files made with <code>pip-compile --generate-hashes</code> (or <code>uv pip compile</code>). Tell readers to install with <code>pip install --require-hashes -r requirements/ai-engineering.lock</code>. Fix the MCP pin reference.</dd>
+</dl></article>
+
+<article class="finding" data-sev="low" id="F6">
+<h3><span class="b low">Low</span> F6. No SECURITY.md, and private vulnerability reporting is off</h3>
+<dl>
+<dt>Location</dt><dd>Repository root; Settings → Code security</dd>
+<dt>Evidence</dt><dd>No <code>SECURITY.md</code>. <code>securityPolicyUrl: ""</code>. <code>private-vulnerability-reporting</code> → <code>{"enabled":false}</code>.</dd>
+<dt>Risk</dt><dd>Someone who spots an unsafe example or a leaked value has no private channel, so a report may arrive as a public issue.</dd>
+<dt>Fix</dt><dd>Enable private vulnerability reporting and add a short <code>SECURITY.md</code>: what is in scope (the code examples), how to report, and the expected response time.</dd>
+</dl></article>
+
+<article class="finding" data-sev="low" id="F7">
+<h3><span class="b low">Low</span> F7. <code>main</code> has no branch protection or ruleset</h3>
+<dl>
+<dt>Location</dt><dd>Settings → Branches / Rules</dd>
+<dt>Evidence</dt><dd><code>GET /branches/main/protection</code> → 404 "Branch not protected". <code>GET /rulesets</code> → <code>[]</code>.</dd>
+<dt>Risk</dt><dd>Force pushes or deletion of <code>main</code>, including from a stolen token or a mistaken command, would rewrite or remove the published book code with no safeguard.</dd>
+<dt>Fix</dt><dd>Add a ruleset on the default branch that blocks force pushes and deletion. Once CI exists (F16), optionally require status checks. As the sole maintainer, you can leave pull-request reviews off.</dd>
+</dl></article>
+
+<article class="finding" data-sev="low" id="F8">
+<h3><span class="b low">Low</span> F8. Personal email addresses in public commit metadata</h3>
+<dl>
+<dt>Location</dt><dd>Commits <code>4fc7a50</code> and <code>29f336a</code> (author/committer <code>sr*********@outlook.com</code>); commit <code>c149ea4</code> (author <code>ps*****@gmail.com</code>, display name includes "ai crm agents")</dd>
+<dt>Evidence</dt><dd><code>git log --format='%an &lt;%ae&gt;'</code>. The outlook address is not linked to the GitHub account (the API shows no author login for those commits).</dd>
+<dt>Risk</dt><dd>Anyone who clones the repository can harvest the addresses (spam, phishing). The exposure is low, but it is permanent while these commits stay in history.</dd>
+<dt>Fix</dt><dd>Use your GitHub <code>…@users.noreply.github.com</code> address (<code>git config --global user.email</code>), and turn on "Keep my email addresses private" and "Block command line pushes that expose my email". Rewriting the 3-commit history is optional; weigh it against the break it causes for existing clones and forks.</dd>
+</dl></article>
+
+<article class="finding" data-sev="low" id="F9">
+<h3><span class="b low">Low</span> F9. Quick-start clones a different repository</h3>
+<dl>
+<dt>Location</dt><dd><code>README.md</code> lines 56–57 (commit <code>4fc7a50</code>)</dd>
+<dt>Evidence</dt><dd><pre>git clone https://github.com/srinipusuluri/python2027.git
+cd python2027</pre>
+This repository is <code>python_ebook</code>. The README layout tree also names a third folder, <code>python-masterclass-38-lessons/</code>.</dd>
+<dt>Risk</dt><dd>Readers fetch code from a source that this review cannot vouch for, or a link that does not exist. The namespace belongs to your account, so third-party squatting risk is low. Not verified: I did not query whether <code>python2027</code> exists.</dd>
+<dt>Fix</dt><dd>Change it to <code>git clone https://github.com/srinipusuluri/python_ebook.git</code> and <code>cd python_ebook</code>, and align the layout tree.</dd>
+</dl></article>
+
+<article class="finding" data-sev="low" id="F10">
+<h3><span class="b low">Low</span> F10. FastAPI lesson exposes unauthenticated create/read endpoints without a "demo only" label</h3>
+<dl>
+<dt>Location</dt><dd><code>lessons/33-fastapi/lesson.py</code> lines 12–25; PDF page 45</dd>
+<dt>Evidence</dt><dd><pre>@app.post(&quot;/accounts/{account_id}&quot;)
+def create_account(account_id: str, account: Account):
+    ...
+    accounts[account_id] = account</pre>
+There is no auth dependency, the store is an unbounded in-memory dict, and <code>account_id</code> has no length or format limit. The README "Production" paragraph says to add authentication, but the code has no comment saying so.</dd>
+<dt>Risk</dt><dd>CWE-306 (missing authentication), CWE-770 (unbounded allocation), OWASP A01/A07, if a reader deploys the example as a starting point. The capstone (<code>app/main.py</code>) handles this better with an explicit TODO.</dd>
+<dt>Fix</dt><dd>Add a header comment ("Demo only: no authentication or persistence"), constrain the ID with <code>Path(..., max_length=64, pattern=...)</code>, and show a minimal <code>Depends()</code> API-key or OAuth2 dependency, since the README already introduces dependencies for authentication.</dd>
+</dl></article>
+
+<article class="finding" data-sev="low" id="F11">
+<h3><span class="b low">Low</span> F11. Agent example runs model-chosen tool calls with no authorisation step</h3>
+<dl>
+<dt>Location</dt><dd><code>lessons/38-ai-agents/lesson.py</code> lines 35–39; PDF page 53</dd>
+<dt>Evidence</dt><dd><pre>args = json.loads(item.arguments)
+result = get_customer(**args)</pre>
+The example is labelled "Simplified", the tool schema is <code>strict</code> with <code>additionalProperties: False</code>, and the README and capstone say to enforce identity, allowlists and approvals. The code itself does not check the tool name or the caller's rights.</dd>
+<dt>Risk</dt><dd>OWASP LLM06 (Excessive Agency) and LLM01 (Prompt Injection) if the pattern is extended to real CRM tools: the model, which can be steered by untrusted input, chooses which records are fetched. Risk in the demo itself is negligible.</dd>
+<dt>Fix</dt><dd>Add two lines that model the right habit: dispatch through an allowlist (<code>TOOLS = {"get_customer": get_customer}</code>, rejecting unknown names), and call an <code>authorize(user, "customer:read", args["customer_id"])</code> stub before running the tool.</dd>
+</dl></article>
+
+<article class="finding" data-sev="low" id="F12">
+<h3><span class="b low">Low</span> F12. <code>.gitignore</code> gaps for secrets variants and lesson-generated files</h3>
+<dl>
+<dt>Location</dt><dd><code>.gitignore</code></dd>
+<dt>Evidence</dt><dd>It ignores <code>.env</code>, but not <code>.env.*</code> (for example <code>.env.local</code>), <code>*.pem</code>, <code>*.key</code>, <code>.ipynb_checkpoints/</code>, or the files lessons write into the working directory: <code>employee.json</code> and <code>employees.csv</code> (Lesson 11) and <code>revenue_trend.png</code> (Lesson 31).</dd>
+<dt>Risk</dt><dd>A learner running lessons from the repository root, then running <code>git add .</code>, commits generated data or an alternative env file.</dd>
+<dt>Fix</dt><dd>Add <code>.env.*</code> with <code>!.env.example</code>, <code>*.pem</code>, <code>*.key</code>, <code>.ipynb_checkpoints/</code>, <code>employee*.json</code>, <code>employees.csv</code> and <code>*.png</code> under <code>lessons/</code>. Or make lessons write to an ignored <code>output/</code> folder.</dd>
+</dl></article>
+
+<article class="finding" data-sev="info" id="F13">
+<h3><span class="b info">Info</span> F13. The PDF carries a signed AI-provenance (C2PA) manifest that the book does not disclose</h3>
+<dl>
+<dt>Location</dt><dd><code>docs/Python_Masterclass_Complete_38_Lesson_EBook_revised.pdf</code>, embedded file "Content Credentials" (<code>application/c2pa</code>, about 24 KB), added in commit <code>29f336a</code></dd>
+<dt>Evidence</dt><dd>The manifest records action <code>c2pa.created</code> with <code>digitalSourceType: trainedAlgorithmicMedia</code>, claim generator "ChatGPT", and a signature chain issued to OpenAI OpCo, LLC. The README and PDF credit the book to the author with no mention of AI assistance. The manifest also holds opaque UUIDs whose meaning I could not determine.</dd>
+<dt>Risk</dt><dd>This is not a security vulnerability. It is a transparency and licensing point: provenance tools will show the PDF as AI-generated, and copyright protection for AI-generated text differs by jurisdiction. This affects how strongly you can enforce the licence chosen in F1.</dd>
+<dt>Fix</dt><dd>Decide deliberately. Either add a short "Prepared with AI assistance; reviewed and edited by the author" note, which is consistent with keeping the manifest, or regenerate or export the PDF without the manifest if you prefer. Either way, keep a record of your own human editing contributions.</dd>
+</dl></article>
+
+<article class="finding" data-sev="info" id="F14">
+<h3><span class="b info">Info</span> F14. The PDF publishes the author's photo and biography; the photo background shows third-party branding</h3>
+<dl>
+<dt>Location</dt><dd>PDF page 1 ("About the author"): 600×600 headshot image, education, certification counts, GitHub handle</dd>
+<dt>Evidence</dt><dd><code>pdfimages -list</code> shows one RGB image with an alpha mask on page 1. When viewed, it is a portrait whose background includes partial "Salesforce CRM" and "Multi-Agent" graphics.</dd>
+<dt>Risk</dt><dd>This is a deliberate self-disclosure, so it is not a privacy breach. Note it in case you want a minimal footprint. Third-party logos in promotional material can raise trademark-use questions.</dd>
+<dt>Fix</dt><dd>No action needed if intentional. Consider a photo with a neutral background, and a trademark notice ("Salesforce is a trademark of Salesforce, Inc.; other names are trademarks of their owners").</dd>
+</dl></article>
+
+<article class="finding" data-sev="info" id="F15">
+<h3><span class="b info">Info</span> F15. Lesson 12 example cannot run as published</h3>
+<dl>
+<dt>Location</dt><dd><code>lessons/12-modules-and-packages/lesson.py</code> line 10; PDF page 19</dd>
+<dt>Evidence</dt><dd><code>from math_utils import calculate_growth</code>, but there is no <code>math_utils.py</code> in the repository. ruff reports F811 (redefinition). Found by static reading; not executed.</dd>
+<dt>Risk</dt><dd>Not a security issue; it hurts reader trust and the "run lesson.py" workflow. This is also why the repository has no test that runs the lessons.</dd>
+<dt>Fix</dt><dd>Ship <code>lessons/12-modules-and-packages/math_utils.py</code> and a separate <code>main.py</code>, or mark the snippet as two files. Add a smoke test that imports or runs the offline lessons.</dd>
+</dl></article>
+
+<article class="finding" data-sev="info" id="F16">
+<h3><span class="b info">Info</span> F16. No CI, and Actions settings would allow unpinned third-party actions</h3>
+<dl>
+<dt>Location</dt><dd><code>.github/</code> (absent); Settings → Actions</dd>
+<dt>Evidence</dt><dd><code>actions/permissions</code> → <code>allowed_actions: all</code>, <code>sha_pinning_required: false</code>. Default workflow token is <code>read</code> (good), and Actions cannot approve PRs (good). Code scanning: no analysis.</dd>
+<dt>Risk</dt><dd>No automated tests, linting or SAST run on changes. If you add workflows later, any action on any tag would be allowed to run.</dd>
+<dt>Fix</dt><dd>Add one workflow (<code>permissions: contents: read</code>) that runs <code>pytest</code> and <code>ruff check --select S,F,B</code>, and enable CodeQL default setup. Restrict allowed actions to GitHub-owned and verified creators, and require SHA pinning.</dd>
+</dl></article>
+
+<article class="finding" data-sev="info" id="F17">
+<h3><span class="b info">Info</span> F17. Most commits are unsigned</h3>
+<dl>
+<dt>Location</dt><dd>Commits <code>4fc7a50</code>, <code>29f336a</code></dd>
+<dt>Evidence</dt><dd>GitHub API: <code>verified=false, reason=unsigned</code>. <code>c149ea4</code> (web UI) is verified.</dd>
+<dt>Risk</dt><dd>Readers cannot cryptographically tie the code to you. This matters little for a single-maintainer teaching repository.</dd>
+<dt>Fix</dt><dd>Optionally enable SSH commit signing (<code>git config gpg.format ssh</code>, <code>commit.gpgsign true</code>) and add the key to GitHub as a signing key.</dd>
+</dl></article>
+</section>
+
+<section id="plan">
+<h2>4. Prioritised remediation plan</h2>
+<ol class="plan">
+<li><strong>Today, in GitHub settings, about 15 minutes:</strong> enable Dependabot alerts and security updates (F2) and private vulnerability reporting (F6). Add a ruleset that blocks force-push and deletion on <code>main</code> (F7). Turn on email privacy and push blocking (F8). Restrict allowed Actions and require SHA pinning (F16).</li>
+<li><strong>Add <code>LICENSE</code> and licence lines in the README and PDF</strong> (F1). Decide on AI-assistance disclosure at the same time (F13).</li>
+<li><strong>Fix the two copyable anti-patterns</strong> in code and in the PDF: Lesson 19 token from the environment (F4), and the hardened Lesson 28 Dockerfile plus <code>.dockerignore</code> (F3).</li>
+<li><strong>Lock dependencies</strong> with hashed lock files per requirements set, add upper bounds, and fix the MCP pin reference (F5). Add <code>.github/dependabot.yml</code>.</li>
+<li><strong>Add <code>SECURITY.md</code></strong> (F6) and fix the README clone URL and layout tree (F9).</li>
+<li><strong>Harden teaching examples:</strong> demo-only label, ID constraints and an auth dependency in Lesson 33 (F10); tool allowlist and an authorisation stub in Lesson 38 (F11). Fix Lesson 12 (F15).</li>
+<li><strong>Extend <code>.gitignore</code></strong> (F12).</li>
+<li><strong>Add CI</strong> with pytest, ruff security rules and CodeQL (F16, C28). Optionally sign commits (F17).</li>
+<li>Regenerate and re-commit the PDF once steps 2, 3 and 6 change its content.</li>
+</ol>
+</section>
+
+<section id="good">
+<h2>5. What is already good</h2>
+<ul>
+<li>Clean secret history, with secret scanning and push protection enabled.</li>
+<li>Parameterised SQL with an explicit SQL-injection explanation (Lesson 20).</li>
+<li>Timeouts and specific exception handling on every network call, and TLS verification left on.</li>
+<li>OpenAI key read from the environment (Lesson 34); <code>.env.example</code> with empty values.</li>
+<li>Strong security guidance in the READMEs, capstone and PDF Appendix B (least privilege, document-level RAG permissions, treating retrieved content as untrusted, approval gates).</li>
+<li>Fictional, reserved-range sample data; the PDF has no scripts, forms or launch actions.</li>
+<li>Minimal access surface: sole admin, no deploy keys, webhooks or Actions secrets, and a read-only default workflow token.</li>
+</ul>
+</section>
+
+<section id="method">
+<h2>6. Method, tools and limits</h2>
+<ul>
+<li><strong>Acquisition:</strong> full-history <code>git clone</code> into an isolated temporary directory. 3 commits, 1 branch, no tags. The content was treated as untrusted data.</li>
+<li><strong>Secrets:</strong> regex scan of <code>git log -p --all</code> and the working tree for common provider token formats and credential assignments, plus manual reading of all 86 Python files and the top-level and lesson READMEs that matter for security. No dedicated secret scanner (gitleaks, trufflehog) was installed. GitHub's own secret-scanning alert list (0 alerts) was read.</li>
+<li><strong>Code:</strong> manual review of every <code>lesson.py</code> and capstone file. The 38 <code>project_starter.py</code> files were checked with a pattern grep and spot reading; they are print-only scaffolds. Static check with the already-installed <code>ruff 0.13.2</code> (<code>--select S,F,E9,B</code>, isolated): only S101 asserts in tests and the F811/F401 noted above. Bandit and Semgrep were not installed. <strong>No repository code was executed.</strong></li>
+<li><strong>PDF:</strong> <code>pdfinfo</code>, <code>pdfdetach -list</code>, <code>pdfimages -list</code>, <code>pdftotext</code> (output kept outside the clone), and <code>strings</code> inspection of object keys and the C2PA manifest. The single image was viewed to classify it.</li>
+<li><strong>GitHub (read-only <code>gh api</code>):</strong> repository metadata, security_and_analysis, branch protection, rulesets, vulnerability alerts, private vulnerability reporting, automated security fixes, Dependabot, secret-scanning and code-scanning alerts, Actions permissions, community profile, collaborators, deploy keys, webhooks, Actions secrets (count only), releases, Pages, and commit verification. Nothing was changed.</li>
+<li><strong>Not checked:</strong> known CVEs in the dependency set (no pip-audit or osv-scanner available, and advisory databases were not queried); the wiki edit-restriction setting; whether the <code>python2027</code> repository referenced in the README exists; the legal sufficiency of any licence or AI-disclosure choice (this is not legal advice); and the accuracy of the e-book's non-security technical content.</li>
+<li><strong>Limits:</strong> pattern-based secret detection can miss unusual formats. Severity ratings are judgement calls for a public teaching repository. This report is a point-in-time review, not a certification.</li>
+</ul>
+</section>
+</main>
+<script>
+(function(){
+  var boxes=document.querySelectorAll('#filters input');
+  function apply(){
+    var on={};boxes.forEach(function(b){on[b.value]=b.checked;});
+    document.querySelectorAll('.finding').forEach(function(f){
+      f.style.display=on[f.getAttribute('data-sev')]?'':'none';
+    });
+  }
+  boxes.forEach(function(b){b.addEventListener('change',apply);});
+})();
+</script>
+</body>
+</html>

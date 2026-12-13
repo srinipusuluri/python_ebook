@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Python Masterclass – Complete 38-Lesson E-Book (revised)</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#dde2ea;--bg:#f7f8fa;--crit:#b42318;--maj:#b54708;--min:#175cd3;--sug:#067647}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}h1{font-size:1.7rem;margin:.2em 0}h2{margin-top:2.2em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+.sub{color:var(--muted)}.verdict{background:var(--bg);border-left:5px solid var(--maj);padding:14px 18px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.box{border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.box h3{margin:.2em 0 .4em;font-size:1.05rem}.counts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;color:#fff}
+.critical{background:var(--crit)}.major{background:var(--maj)}.minor{background:var(--min)}.suggestion{background:var(--sug)}
+.filters{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{border:1px solid var(--line);border-left:5px solid;border-radius:8px;padding:12px 16px;margin:14px 0}
+.sev-critical{border-left-color:var(--crit)}.sev-major{border-left-color:var(--maj)}.sev-minor{border-left-color:var(--min)}.sev-suggestion{border-left-color:var(--sug)}
+.card header{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fid{font-weight:700}.cat{color:var(--muted);font-size:.9rem}
+.card h3{margin:.4em 0 .1em;font-size:1.08rem}.where{color:var(--muted);font-size:.92rem}.lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.card p{margin:.2em 0 .4em}pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 12px;border-radius:6px;margin:.3em 0;overflow-x:auto}
+pre.q{background:#fff6ed;border:1px solid #f9dbaf}pre.fx{background:#ecfdf3;border:1px solid #abefc6}code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:0 3px;border-radius:3px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--bg)}
+ol li,ul li{margin:.3em 0}.hidden{display:none}a{color:#175cd3}
+@media (max-width:640px){body{font-size:15px}main{padding:16px 12px}h1{font-size:1.4rem}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:6px 0}td{border:0;padding:3px 10px}td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted)}.filters{position:static}}
+@media print{.filters{display:none}.card{break-inside:avoid}}
+</style></head><body><main>
+<h1>Review: Python Masterclass – Complete 38-Lesson E-Book (revised)</h1>
+<p class="sub">Reviewed file: book.pdf (56 A4 pages, generated with ReportLab, dated 12 Dec 2026). Page numbers below are the printed page numbers; PDF page = printed page + 1 (the cover is unnumbered). For the author, to guide the next revision.</p>
+
+<h2 id="verdict">Verdict</h2>
+<div class="verdict">
+<p><strong>Not ready to publish as a "masterclass", but a solid, accurate skeleton.</strong> The curriculum order from Phase 2 onward is sensible, the code is clean and modern, and all 30 examples I was able to run executed without errors (two of them, in Lessons 9 and 13, run but teach a bug). The main problems are depth (each lesson is one page of definitions plus a short example), production quality (duplicated TOC labels, ten blank or near-empty pages, tiny non-embedded fonts, code whose indentation does not survive copying), and a handful of examples that contradict their own lesson (Lessons 9, 13, 35, 38).</p>
+</div>
+<div class="counts">
+<span class="badge critical">2 critical</span><span class="badge major">16 major</span><span class="badge minor">11 minor</span><span class="badge suggestion">8 suggestions</span>
+</div>
+<div class="grid">
+<div class="box"><h3>What works</h3><ul>
+<li>Clear four-phase arc from basics to AI engineering, with a consistent lesson template.</li>
+<li>Code is idiomatic and current: f-strings, pathlib, context managers, Protocol, TypedDict, sklearn pipelines, fig/ax Matplotlib, FastAPI with Pydantic v2 <code>model_dump()</code>.</li>
+<li>Good professional habits appear early: specific exceptions, timeouts on HTTP calls, parameterized SQL, secrets out of code, least privilege for tools.</li>
+<li>Technical statements are accurate (GIL and free-threaded builds, json load vs loads, iterator protocol, MCP architecture and transports).</li>
+<li>TOC page numbers are all correct, and the PDF has bookmarks and links.</li>
+<li>Consistent business (CRM) scenarios make examples feel practical.</li>
+</ul></div>
+<div class="box"><h3>Most important fixes</h3><ol>
+<li>Ship the code as a repo/notebooks and fix code extraction (<a href="#C1">C1</a>).</li>
+<li>Decide what the book is: expand lessons, or retitle as a companion guide (<a href="#C2">C2</a>, <a href="#M16">M16</a>, <a href="#M14">M14</a>).</li>
+<li>Fix the examples that teach the wrong thing: payroll signature, setter bypass, regex backslashes, RAG without generation, agent "loop" (<a href="#M3">M3</a>, <a href="#M4">M4</a>, <a href="#M2">M2</a>, <a href="#M11">M11</a>, <a href="#M12">M12</a>).</li>
+<li>Production pass: TOC labels, blank pages, code font size, embedded fonts, inline-code styling (<a href="#M1">M1</a>, <a href="#M9">M9</a>, <a href="#M7">M7</a>, <a href="#M8">M8</a>, <a href="#M6">M6</a>).</li>
+<li>Reorder or flag features used before they are taught (<a href="#M5">M5</a>).</li>
+</ol></div>
+</div>
+
+<h2 id="findings">Findings (37)</h2>
+<div class="filters" role="group" aria-label="Filter by severity">
+<button data-f="all">All</button><button data-f="critical">Critical (2)</button><button data-f="major">Major (16)</button><button data-f="minor">Minor (11)</button><button data-f="suggestion">Suggestion (8)</button>
+<span id="shown" class="sub" aria-live="polite"></span>
+</div>
+<article class="card sev-critical" data-sev="critical" id="C1">
+<header><span class="badge critical">critical</span><span class="fid">C1</span><span class="cat">Usability / code delivery</span></header>
+<h3>Code cannot be reliably copied out of the PDF, and there is no companion code</h3>
+<div class="where">Every code page (e.g. p. 19, Lesson 13; p. 52, Lesson 38)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">class Account:
+account_count = 0
+def __init__(self, name: str, revenue: float):
+self.name = name
+...</pre>
+<div class="lbl">Why it matters</div><p>The quote above is what the PDF&#x27;s text layer holds for the Lesson 13 class (extracted with pdftotext -raw): all leading indentation is gone. The code boxes are drawn by positioning each line, not with space characters, so text extraction (and probably copy-paste in many viewers) returns code that will not run, because indentation is syntax in Python. The book asks readers to &quot;run the example, change it, test it&quot; (Preface) but gives no repository, notebooks or download link for the code.</p>
+<div class="lbl">Fix</div><p>Publish every example as a file or notebook (one folder per lesson) and print the link on page 2 and in each lesson header. If the PDF stays the main format, render code with real leading spaces (for example ReportLab&#x27;s XPreformatted/Preformatted with the text kept as-is) and test copy-paste in Acrobat, Preview and a browser PDF viewer before release.</p>
+</article>
+<article class="card sev-critical" data-sev="critical" id="C2">
+<header><span class="badge critical">critical</span><span class="fid">C2</span><span class="cat">Scope vs promise</span></header>
+<h3>The book is an outline, not yet a masterclass</h3>
+<div class="where">Cover, p. 2 (&quot;How to use this book&quot;), all 38 lessons</div>
+<div class="lbl">Quoted from the book</div><pre class="q">A complete 38-lesson journey ... From Python fundamentals to enterprise AI agents
+Each lesson includes learning objectives, core concepts, runnable or adaptable Python examples, a practical project, knowledge-check questions, and homework.</pre>
+<div class="lbl">Why it matters</div><p>Each lesson has roughly 190-270 words of prose (measured per page with pdftotext) and one 10-30 line example. Core concepts are one-sentence definitions, so a beginner meets terms (MRO, broadcasting, HyDE, checkpointers, Streamable HTTP) without explanation. Lessons 35-38 (RAG, LangChain/LangGraph, MCP, agents) each get one to two pages for topics the preface calls the book&#x27;s goal. Nothing walks through why an example works, what its output means, or what typically goes wrong. As written, the book is a good syllabus or companion handout, but the words &quot;Masterclass&quot;, &quot;Complete&quot; and &quot;journey ... to enterprise AI agents&quot; overpromise.</p>
+<div class="lbl">Fix</div><p>Either (a) reposition it honestly as a course companion / study guide / cheat-sheet (title, cover and p. 2), or (b) expand each lesson: a worked explanation of the example line by line, the expected output, two or three common mistakes, and a short &quot;try this&quot; exercise with a solution. Phase 4 lessons likely need 6-10 pages each to deliver what their objectives list.</p>
+</article>
+<article class="card sev-major" data-sev="major" id="M1">
+<header><span class="badge major">major</span><span class="fid">M1</span><span class="cat">Front matter / typesetting</span></header>
+<h3>Every TOC entry repeats the lesson label</h3>
+<div class="where">pp. 3-4, Table of Contents</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Lesson 1: Lesson 1: Introduction to Python    5
+Lesson 2: Lesson 2: Variables and Data Types    6
+...
+Lesson 38: Lesson 38: AI Agents    52</pre>
+<div class="lbl">Why it matters</div><p>All 38 entries have the prefix twice. It is the second page a reader sees after the preface, so it signals a lack of proofreading. (The page numbers themselves are correct: I checked all 38 against the printed page numbers.)</p>
+<div class="lbl">Fix</div><p>Build TOC entries from the bare title (&quot;Introduction to Python&quot;) and add the &quot;Lesson N:&quot; prefix once.</p><pre class="fx">Lesson 1: Introduction to Python ........ 5</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M2">
+<header><span class="badge major">major</span><span class="fid">M2</span><span class="cat">Technical accuracy</span></header>
+<h3>Regex escapes are printed with doubled backslashes</h3>
+<div class="where">p. 11, Lesson 7 (Core concepts and Knowledge check Q1)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">The re module supports patterns such as \\d for digits, \\w for word characters ...
+1. What does \\d match in regex?</pre>
+<div class="lbl">Why it matters</div><p>Inside a raw string, r&quot;\\d&quot; means a literal backslash followed by the letter d, not a digit. A beginner who copies the prose into a pattern gets no matches and no error. The code block on the same page is correct (r&quot;\d{3}&quot;); only the prose and the quiz were double-escaped by the build script.</p>
+<div class="lbl">Fix</div><p>Print a single backslash in prose: \d, \w, \s. Search the generator source for doubled backslashes to catch other cases.</p><pre class="fx">The re module supports patterns such as \d for digits and \w for word characters.</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M3">
+<header><span class="badge major">major</span><span class="fid">M3</span><span class="cat">Code design / correctness</span></header>
+<h3>The payroll signature teaches a trap: a defaulted parameter followed by *args</h3>
+<div class="where">p. 13, Lesson 9 (Functions)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">def calculate_payroll(
+    base_salary: float,
+    bonus_rate: float = 0.10,
+    *allowances: float
+) -&gt; float:</pre>
+<div class="lbl">Why it matters</div><p>Because *allowances comes after a defaulted positional parameter, a reader can never pass allowances without also passing bonus_rate. The natural call calculate_payroll(120000, 3000) silently treats 3000 as the bonus rate; I ran it and it returned 360120000. This is the lesson that introduces argument kinds, so it should model a safe signature.</p>
+<div class="lbl">Fix</div><p>Make the rate keyword-only and take allowances as a sequence (or keep *allowances but put bonus_rate after it).</p><pre class="fx">def calculate_payroll(
+    base_salary: float,
+    *allowances: float,
+    bonus_rate: float = 0.10,
+) -&gt; float:
+    &quot;&quot;&quot;Calculate annual compensation.&quot;&quot;&quot;
+    return base_salary * (1 + bonus_rate) + sum(allowances)
+
+total = calculate_payroll(120000, 3000, 2000, bonus_rate=0.12)</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M4">
+<header><span class="badge major">major</span><span class="fid">M4</span><span class="cat">Code correctness</span></header>
+<h3>The constructor bypasses the property validation the lesson is teaching</h3>
+<div class="where">p. 19, Lesson 13 (Object-Oriented Programming)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">def __init__(self, name: str, revenue: float):
+    self.name = name
+    self._revenue = revenue
+...
+@revenue.setter
+def revenue(self, value):
+    if value &lt; 0:
+        raise ValueError(&quot;Revenue cannot be negative&quot;)</pre>
+<div class="lbl">Why it matters</div><p>__init__ writes to self._revenue directly, so the setter never runs on construction. I ran Account(&quot;Neg&quot;, -5): it was accepted and revenue is -5. The example claims to show &quot;controlled access and validation&quot; but lets invalid objects be created.</p>
+<div class="lbl">Fix</div><p>Assign through the property in __init__.</p><pre class="fx">def __init__(self, name: str, revenue: float):
+    self.name = name
+    self.revenue = revenue   # runs the setter&#x27;s validation
+    Account.account_count += 1</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M5">
+<header><span class="badge major">major</span><span class="fid">M5</span><span class="cat">Pedagogy / ordering</span></header>
+<h3>Features are used before they are taught</h3>
+<div class="where">pp. 5-26 (Lessons 1-20); see list</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Lesson 8 (p. 12): ai_employees = [e for e in employees if ...]   # comprehensions: Lesson 16
+Lesson 9 (p. 13): base_salary: float ... -&gt; float               # type hints: Lesson 27
+Lesson 10 (p. 14): class InsufficientFundsError(Exception)        # classes: Lesson 13
+Lesson 10 homework: &quot;handles timeouts, invalid JSON, HTTP errors&quot; # HTTP/requests: Lesson 19
+Lesson 13 (p. 19): @property                                       # decorators: Lesson 18
+Lesson 1 (p. 5): print(f&quot;Welcome to {course} ...&quot;)                # f-strings: Lesson 4</pre>
+<div class="lbl">Why it matters</div><p>Lesson 8&#x27;s objectives even include &quot;Use comprehensions&quot;, duplicating Lesson 16. A self-taught beginner following the order meets unexplained syntax in most of Phase 1.</p>
+<div class="lbl">Fix</div><p>Either move the topics (type hints as a short section in Lesson 9; comprehensions only in Lesson 16; custom exceptions after Lesson 13), or add a one-line &quot;preview&quot; note each time a later feature appears: &quot;The &#x27;: float&#x27; parts are type hints; they are optional and covered in Lesson 27.&quot;</p>
+</article>
+<article class="card sev-major" data-sev="major" id="M6">
+<header><span class="badge major">major</span><span class="fid">M6</span><span class="cat">Typesetting / readability</span></header>
+<h3>Inline code is set in the body font, so sentences become ambiguous</h3>
+<div class="where">Book-wide, e.g. p. 7 (Lesson 3), p. 9 (Lesson 5), p. 14 (Lesson 10)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">3. Why should is not be used for ordinary string value comparison?
+2. What does in test?
+else and finally. else runs when no exception occurs. finally runs whether or not ...</pre>
+<div class="lbl">Why it matters</div><p>Keywords such as is, in, else, and, or look like English words in the same font. &quot;Why should is not be used&quot; reads as a grammar error. Function names (strip(), json.loads) and file names (requirements.txt) have the same problem throughout.</p>
+<div class="lbl">Fix</div><p>Wrap inline code in a monospace font (ReportLab: &lt;font face=&quot;Courier&quot;&gt;is&lt;/font&gt;) with a light background, consistently in prose, objectives and quiz questions.</p><pre class="fx">Why should &lt;code&gt;is&lt;/code&gt; not be used for ordinary string comparison?</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M7">
+<header><span class="badge major">major</span><span class="fid">M7</span><span class="cat">Typesetting / print</span></header>
+<h3>Code is set at about 5.6 pt, much smaller than the body text</h3>
+<div class="where">All code boxes (e.g. p. 19)</div>
+
+<div class="lbl">Why it matters</div><p>From pdftotext -bbox, code glyph boxes are ~5.6 pt tall against ~8.5 pt for body text. At A4 print size the code is hard to read, and code is the most important content in a programming book. The rendered pages also show large empty space below most lessons, so there is room.</p>
+<div class="lbl">Fix</div><p>Set code at 8-9 pt (body 10-11 pt), allow code boxes to break across pages, and keep a maximum line length of about 80 characters.</p>
+</article>
+<article class="card sev-major" data-sev="major" id="M8">
+<header><span class="badge major">major</span><span class="fid">M8</span><span class="cat">Production / print readiness</span></header>
+<h3>Fonts are not embedded</h3>
+<div class="where">Whole PDF (pdffonts)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">name        type    encoding  emb
+Helvetica   Type 1  WinAnsi   no
+Courier     Type 1  WinAnsi   no
+ZapfDingbats Type 1 ZapfDingbats no</pre>
+<div class="lbl">Why it matters</div><p>Non-embedded standard fonts are substituted by each viewer, so spacing and line breaks can change. Print-on-demand services (for example Amazon KDP) require all fonts to be embedded.</p>
+<div class="lbl">Fix</div><p>Register and embed TTF fonts in ReportLab (pdfmetrics.registerFont(TTFont(...))) for body, headings and code. This also fixes the missing-glyph problem in m1.</p>
+</article>
+<article class="card sev-major" data-sev="major" id="M9">
+<header><span class="badge major">major</span><span class="fid">M9</span><span class="cat">Layout / pagination</span></header>
+<h3>Ten of 56 pages are blank or hold only a few lines</h3>
+<div class="where">Blank pp. 15, 28, 38; near-empty pp. 17, 30, 40, 47, 49, 51, 53</div>
+<div class="lbl">Quoted from the book</div><pre class="q">p. 15, 28, 38: header and page number only
+p. 17: only Lesson 11 Homework (2 lines)
+p. 30: only Lesson 21 Homework
+p. 40: only Lesson 29 Homework
+p. 47: Lesson 35 project + quiz + homework
+p. 49: Lesson 36 quiz Q3 + homework (quiz split across pages)
+p. 51: only Lesson 37 Homework
+p. 53: Lesson 38 project/quiz/homework</pre>
+<div class="lbl">Why it matters</div><p>A forced page break before each phase produces the blank pages, and fixed-height blocks push one or two short sections onto a new page. The PDF is 56 pages long; about 10 are wasted, and the split quiz on pp. 48-49 breaks the reading flow.</p>
+<div class="lbl">Fix</div><p>Remove the extra break before phase headings (or put phase openers on their own designed page deliberately), and use KeepTogether for &quot;Knowledge check + Homework&quot; so they move together instead of leaving one line behind. Tighten code-box spacing so most lessons fit on one page.</p>
+</article>
+<article class="card sev-major" data-sev="major" id="M10">
+<header><span class="badge major">major</span><span class="fid">M10</span><span class="cat">Coverage / accuracy</span></header>
+<h3>The example covers none of the advanced objectives, and the SDK version requirement is not stated</h3>
+<div class="where">p. 45, Lesson 34 (LLM Integration with OpenAI)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Learning objectives
+ - Implement structured outputs, streaming, embeddings, and tool calling.
+...
+response = client.responses.create(
+    model=&quot;gpt-4.1-mini&quot;, ...)</pre>
+<div class="lbl">Why it matters</div><p>Only a plain response and one embedding call are shown; structured output, streaming and tool calling are named but never demonstrated, yet the homework requires all three. client.responses exists only in newer openai-python releases: the openai 1.30.0 I had installed has no responses attribute, so a reader with an older pinned SDK gets AttributeError. The model name is hard-coded and will date. I did not call the API.</p>
+<div class="lbl">Fix</div><p>State the minimum SDK version you tested with (e.g. openai&gt;=X.Y) next to the example, read the model from an environment variable, and add short examples of structured output (Pydantic model), streaming, and one complete tool-call round trip, or move the latter to Lesson 38 and say so.</p><pre class="fx">import os
+from openai import OpenAI
+
+MODEL = os.environ.get(&quot;OPENAI_MODEL&quot;, &quot;&lt;model you tested&gt;&quot;)
+client = OpenAI()  # reads OPENAI_API_KEY from the environment</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M11">
+<header><span class="badge major">major</span><span class="fid">M11</span><span class="cat">Coverage / correctness</span></header>
+<h3>The RAG example stops at retrieval: there is no generation step</h3>
+<div class="where">p. 46, Lesson 35 (RAG Applications)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">results = collection.query(
+    query_embeddings=[query_vector],
+    n_results=2
+)
+
+print(results[&quot;documents&quot;])</pre>
+<div class="lbl">Why it matters</div><p>Retrieval-augmented generation needs the retrieved chunks to be passed to the model with the question. The example never does this, never shows citations, and never applies the document-level permission filter the same page says is mandatory. With only two documents and n_results=2 it also returns everything, so it does not show that retrieval selected anything. Re-running the script re-adds the same IDs to a persistent store. I did not run this example (it calls the OpenAI API).</p>
+<div class="lbl">Fix</div><p>Add more documents, use n_results=1 or 2 of 5+, filter by metadata (e.g. a department/role field) and finish with a generation call that cites sources.</p><pre class="fx">context = &quot;\n&quot;.join(results[&quot;documents&quot;][0])
+answer = client.responses.create(
+    model=MODEL,
+    instructions=&quot;Answer only from the context. Cite the doc id. Say &#x27;not found&#x27; if the context is insufficient.&quot;,
+    input=f&quot;Context:\n{context}\n\nQuestion: {question}&quot;,
+)
+print(answer.output_text)</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M12">
+<header><span class="badge major">major</span><span class="fid">M12</span><span class="cat">Code / safety consistency</span></header>
+<h3>The &quot;bounded tool-calling loop&quot; has no loop, no bound, and no argument validation</h3>
+<div class="where">p. 52, Lesson 38 (AI Agents)</div>
+<div class="lbl">Quoted from the book</div><pre class="q"># Simplified bounded tool-calling loop using the OpenAI Responses API
+...
+for item in response.output:
+    if item.type == &quot;function_call&quot;:
+        args = json.loads(item.arguments)
+        result = get_customer(**args)
+        print(result) # A full agent loop would return this to the model.</pre>
+<div class="lbl">Why it matters</div><p>The comment promises a bounded loop, but the code makes one request and iterates over its output items. Model-supplied arguments go straight into **args, which contradicts the lesson&#x27;s own rule (&quot;application code validates permissions and arguments&quot;) and the capstone&#x27;s emphasis on governance. The tool result is never sent back, so the reader never sees an agent finish a task. I did not run it (it calls the OpenAI API).</p>
+<div class="lbl">Fix</div><p>Show a real loop with a max-steps bound, an allowlist, argument validation, and the function_call_output sent back. Test it against the SDK version you pin.</p><pre class="fx">TOOLS = {&quot;get_customer&quot;: get_customer}
+input_items = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Find customer 1001.&quot;}]
+
+for step in range(5):                      # hard bound
+    response = client.responses.create(model=MODEL, input=input_items, tools=tool_schema)
+    calls = [i for i in response.output if i.type == &quot;function_call&quot;]
+    if not calls:
+        print(response.output_text)
+        break
+    input_items += response.output
+    for call in calls:
+        if call.name not in TOOLS:
+            raise PermissionError(call.name)
+        args = json.loads(call.arguments)
+        if not isinstance(args.get(&quot;customer_id&quot;), int):
+            raise ValueError(&quot;customer_id must be an integer&quot;)
+        result = TOOLS[call.name](**args)
+        input_items.append({&quot;type&quot;: &quot;function_call_output&quot;,
+                            &quot;call_id&quot;: call.call_id,
+                            &quot;output&quot;: json.dumps(result)})
+else:
+    print(&quot;Stopped: step budget exhausted&quot;)</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M13">
+<header><span class="badge major">major</span><span class="fid">M13</span><span class="cat">Technical accuracy</span></header>
+<h3>The Windows virtual-environment activation command is wrong</h3>
+<div class="where">p. 54, Appendix A</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Activate (Windows)    \.venv\Scripts\activate</pre>
+<div class="lbl">Why it matters</div><p>The leading backslash makes the path relative to the root of the current drive (C:\.venv\...), so the command fails from a project folder. This is the only place the book gives the Windows command.</p>
+<div class="lbl">Fix</div><p>Give both shells.</p><pre class="fx">.venv\Scripts\activate          (Command Prompt)
+.venv\Scripts\Activate.ps1      (PowerShell)</pre>
+</article>
+<article class="card sev-major" data-sev="major" id="M14">
+<header><span class="badge major">major</span><span class="fid">M14</span><span class="cat">Pedagogy / exercises</span></header>
+<h3>Projects are one-line prompts with no specification, and there are no answers anywhere</h3>
+<div class="where">All 38 lessons (Hands-on project, Knowledge check, Homework)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Lesson 38 project: Build an Enterprise Agentic AI Platform with supervisor, CRM, research, analytics, and compliance agents; RAG; MCP; human approval; evaluation; tracing; and Docker deployment.</pre>
+<div class="lbl">Why it matters</div><p>Projects give no inputs, expected outputs, starter code, steps or acceptance criteria, and many are far larger than the lesson that precedes them (the Lesson 38 project is a multi-month team effort; Lesson 5 asks for &quot;location constraints&quot; never discussed). There are 114 knowledge-check questions and no answer key, so a self-study reader cannot check their understanding.</p>
+<div class="lbl">Fix</div><p>For each lesson: one small guided exercise with sample input/output, then the larger project with a short spec and a checklist of done-criteria. Add an appendix with knowledge-check answers and reference solutions (or link them in the companion repo).</p>
+</article>
+<article class="card sev-major" data-sev="major" id="M15">
+<header><span class="badge major">major</span><span class="fid">M15</span><span class="cat">Coverage gaps</span></header>
+<h3>Several core Python topics are missing from a book called &quot;Complete&quot;</h3>
+<div class="where">Phases 1-3</div>
+
+<div class="lbl">Why it matters</div><p>Not covered or only named in passing: dataclasses (a natural fit for the CRM models in Lessons 13-14), match statements, enum, datetime and time zones, the collections module (Counter, defaultdict), special methods such as __repr__/__eq__, writing your own context managers, recursion, the LEGB scope rule, and installing Python itself. Lesson 1 assumes Python is already installed.</p>
+<div class="lbl">Fix</div><p>Add short sections or lessons for dataclasses, match, enum, datetime and collections; add an &quot;Installing Python and VS Code&quot; page to Lesson 1. If space is tight, cut some of the enterprise buzzword lists in Phase 4 instead.</p>
+</article>
+<article class="card sev-major" data-sev="major" id="M16">
+<header><span class="badge major">major</span><span class="fid">M16</span><span class="cat">Pedagogy / coverage</span></header>
+<h3>Most examples demonstrate only part of what the objectives and quiz ask for</h3>
+<div class="where">Book-wide (examples vs objectives)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Lesson 3: precedence, assignment and identity operators - not in example
+Lesson 11: reading CSV, processing large files line by line - not shown
+Lesson 13: classmethod / staticmethod - not shown
+Lesson 14: super(), MRO, composition (quiz asks about super()) - not shown
+Lesson 17: custom iterator class, yield from; read_large_records() defined but never called
+Lesson 21: Factory, Observer, Repository - not shown
+Lesson 23: asyncio.Semaphore (quiz Q3) - not shown
+Lesson 20: rollback() (quiz Q3) - not shown
+Lesson 30: cleaning (fillna, duplicates) - not shown
+Lesson 36: LCEL / LangChain - not shown (only LangGraph)</pre>
+<div class="lbl">Why it matters</div><p>Readers are quizzed on material they only saw as a word in a list. This is the main reason the lessons feel thin.</p>
+<div class="lbl">Fix</div><p>Either add a second, short example per lesson for the uncovered objectives, or trim the objectives and quiz so they match what is taught.</p>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m1">
+<header><span class="badge minor">minor</span><span class="fid">m1</span><span class="cat">Typesetting / glyph</span></header>
+<h3>Missing glyph in the complexity list</h3>
+<div class="where">p. 35, Lesson 26</div>
+<div class="lbl">Quoted from the book</div><pre class="q">O(1), O(log n), O(n), O(n log n), O(n²), and O(2■).</pre>
+<div class="lbl">Why it matters</div><p>Superscript n (U+207F) is not in the WinAnsi encoding of the non-embedded Helvetica, so it renders as a black box. I found no other missing glyphs in the text.</p>
+<div class="lbl">Fix</div><p>Write O(2^n) or embed a font that has the glyph (see M8).</p><pre class="fx">O(1), O(log n), O(n), O(n log n), O(n^2), and O(2^n)</pre>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m2">
+<header><span class="badge minor">minor</span><span class="fid">m2</span><span class="cat">Code robustness</span></header>
+<h3>Database example is not repeatable and shows no rollback</h3>
+<div class="where">p. 26, Lesson 20</div>
+<div class="lbl">Quoted from the book</div><pre class="q">connection = sqlite3.connect(&quot;crm.db&quot;)
+...
+cursor.execute(
+    &quot;INSERT INTO accounts(name, revenue) VALUES (?, ?)&quot;, ...)
+connection.commit()</pre>
+<div class="lbl">Why it matters</div><p>Running the script twice inserts a duplicate row (I ran it twice and got two identical rows). The quiz asks &quot;What does rollback() do?&quot; but the example never uses it, and the connection is not closed if an error occurs.</p>
+<div class="lbl">Fix</div><p>Use a transaction context manager and close the connection reliably; use a UNIQUE constraint or INSERT OR IGNORE to make the demo repeatable.</p><pre class="fx">import sqlite3
+from contextlib import closing
+
+with closing(sqlite3.connect(&quot;crm.db&quot;)) as conn:
+    with conn:  # commits on success, rolls back on exception
+        conn.execute(&quot;CREATE TABLE IF NOT EXISTS accounts (&quot;
+                     &quot;id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, revenue REAL)&quot;)
+        conn.execute(&quot;INSERT OR IGNORE INTO accounts(name, revenue) VALUES (?, ?)&quot;,
+                     (&quot;ABC Corporation&quot;, 500000))
+    for row in conn.execute(&quot;SELECT name, revenue FROM accounts WHERE revenue &gt; ?&quot;, (100000,)):
+        print(row)</pre>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m3">
+<header><span class="badge minor">minor</span><span class="fid">m3</span><span class="cat">Consistency / security</span></header>
+<h3>Token is placed in source code right after the advice not to</h3>
+<div class="where">p. 25, Lesson 19</div>
+<div class="lbl">Quoted from the book</div><pre class="q">headers = {&quot;Authorization&quot;: &quot;Bearer YOUR_TOKEN&quot;}</pre>
+<div class="lbl">Why it matters</div><p>The same page says &quot;Store secrets outside source code&quot;. Readers copy the pattern and paste a real token there.</p>
+<div class="lbl">Fix</div><p>Read it from the environment.</p><pre class="fx">import os
+headers = {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;CRM_API_TOKEN&#x27;]}&quot;}</pre>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m4">
+<header><span class="badge minor">minor</span><span class="fid">m4</span><span class="cat">Code robustness</span></header>
+<h3>executor.map stops at the first failure, while the project asks to record failures</h3>
+<div class="where">p. 31, Lesson 22</div>
+<div class="lbl">Quoted from the book</div><pre class="q">def fetch(url):
+    response = requests.get(url, timeout=15)
+    return url, response.status_code
+
+with ThreadPoolExecutor(max_workers=3) as executor:
+    for result in executor.map(fetch, urls):</pre>
+<div class="lbl">Why it matters</div><p>If one request raises, iterating executor.map re-raises that exception and the remaining results are lost. requests is also a third-party package the book never tells the reader to install. I only syntax-checked this example (it makes network calls).</p>
+<div class="lbl">Fix</div><p>Catch inside the worker and return a status; add &#x27;pip install requests&#x27; to the lesson.</p><pre class="fx">def fetch(url):
+    try:
+        response = requests.get(url, timeout=15)
+        return url, response.status_code, None
+    except requests.RequestException as exc:
+        return url, None, str(exc)</pre>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m5">
+<header><span class="badge minor">minor</span><span class="fid">m5</span><span class="cat">Code robustness / ordering</span></header>
+<h3>Input is converted with no validation, though Lesson 2 says to validate first</h3>
+<div class="where">p. 8, Lesson 4</div>
+<div class="lbl">Quoted from the book</div><pre class="q">salary = float(input(&quot;Annual salary: &quot;))
+first_name = full_name.split()[0]</pre>
+<div class="lbl">Why it matters</div><p>Entering &quot;145k&quot; raises ValueError and an empty name raises IndexError. The lesson&#x27;s own project asks to &quot;validate input&quot;, but try/except is not taught until Lesson 10.</p>
+<div class="lbl">Fix</div><p>Either show a simple isdigit()-style check here, or add a note that Lesson 10 shows how to handle bad input, and use the example output to show what happens.</p>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m6">
+<header><span class="badge minor">minor</span><span class="fid">m6</span><span class="cat">Presentation</span></header>
+<h3>Dockerfile is presented as Python comments, and the command list skips venv activation</h3>
+<div class="where">p. 37, Lesson 28</div>
+<div class="lbl">Quoted from the book</div><pre class="q"># Example Dockerfile for a FastAPI service
+# FROM python:3.12-slim
+...
+# python -m venv .venv
+# pip install -r requirements.txt</pre>
+<div class="lbl">Why it matters</div><p>Readers have to strip &#x27;# &#x27; from every line. Running pip install right after creating the venv, without activating it, installs into the wrong environment. pyproject.toml is a learning objective and quiz question but no example is shown, and the image runs as root.</p>
+<div class="lbl">Fix</div><p>Show a real Dockerfile block, a minimal pyproject.toml, and the activation step.</p><pre class="fx">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN useradd --create-home appuser
+USER appuser
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</pre>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m7">
+<header><span class="badge minor">minor</span><span class="fid">m7</span><span class="cat">Code design</span></header>
+<h3>The MCP tool reports &#x27;not found&#x27; as a successful result</h3>
+<div class="where">p. 50, Lesson 37 (MCP Servers)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">return accounts.get(account_id, {&quot;error&quot;: &quot;Not found&quot;})</pre>
+<div class="lbl">Why it matters</div><p>The client receives a normal (non-error) result containing an error dict, so an agent may treat it as data. I ran the server in-process with mcp 1.26.0: the tool, resource and prompt all registered, and get_account(&#x27;999&#x27;) returned {&quot;error&quot;: &quot;Not found&quot;} as ordinary content.</p>
+<div class="lbl">Fix</div><p>Raise an exception for a missing record so FastMCP marks the result as an error.</p><pre class="fx">account = accounts.get(account_id)
+if account is None:
+    raise ValueError(f&quot;Account {account_id} not found&quot;)
+return account</pre>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m8">
+<header><span class="badge minor">minor</span><span class="fid">m8</span><span class="cat">Consistency</span></header>
+<h3>pip is invoked two different ways</h3>
+<div class="where">p. 18, Lesson 12 vs p. 54, Appendix A</div>
+<div class="lbl">Quoted from the book</div><pre class="q">pip. Use pip install, pip list, pip freeze ...      (Lesson 12)
+python -m pip install package-name                (Appendix A)</pre>
+<div class="lbl">Why it matters</div><p>python -m pip guarantees pip runs for the interpreter you meant; plain pip may not. Mixed advice confuses beginners.</p>
+<div class="lbl">Fix</div><p>Use python -m pip everywhere and explain why once in Lesson 12.</p>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m9">
+<header><span class="badge minor">minor</span><span class="fid">m9</span><span class="cat">Setup</span></header>
+<h3>Run command may not work on macOS/Linux, and installation is not covered</h3>
+<div class="where">p. 5, Lesson 1</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Run it with python filename.py or execute cells in a notebook.</pre>
+<div class="lbl">Why it matters</div><p>On many macOS and Linux systems the command is python3; python may be missing or point elsewhere. The lesson never says how to install Python or check the version, although p. 2 asks for 3.11+.</p>
+<div class="lbl">Fix</div><p>Add: python3 --version (macOS/Linux) or py --version (Windows), and the matching run commands.</p>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m10">
+<header><span class="badge minor">minor</span><span class="fid">m10</span><span class="cat">Metadata</span></header>
+<h3>PDF Author field is the book title, not the author</h3>
+<div class="where">PDF properties</div>
+<div class="lbl">Quoted from the book</div><pre class="q">Title:  Python Masterclass – Complete 38-Lesson E-Book
+Author: Python Masterclass
+Creator: (unspecified)</pre>
+<div class="lbl">Why it matters</div><p>Library and store systems read these fields.</p>
+<div class="lbl">Fix</div><p>Set author=&#x27;Srinivasa Pusuluri&#x27;, a subject and keywords in the ReportLab doc template.</p>
+</article>
+<article class="card sev-minor" data-sev="minor" id="m11">
+<header><span class="badge minor">minor</span><span class="fid">m11</span><span class="cat">Code clarity</span></header>
+<h3>An unused random generator</h3>
+<div class="where">p. 39, Lesson 29 (NumPy)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">rng = np.random.default_rng(42)</pre>
+<div class="lbl">Why it matters</div><p>rng is created and never used, which leaves the reader wondering what it is for.</p>
+<div class="lbl">Fix</div><p>Use it (e.g. generate sample embeddings) or remove it.</p><pre class="fx">embeddings = rng.normal(size=(3, 4))
+print(embeddings.shape)</pre>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s1">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s1</span><span class="cat">Testing practice</span></header>
+<h3>Use pytest.approx and import the code under test</h3>
+<div class="where">p. 33, Lesson 24</div>
+<div class="lbl">Quoted from the book</div><pre class="q">def test_growth(previous, current, expected):
+    assert calculate_growth(previous, current) == expected</pre>
+<div class="lbl">Why it matters</div><p>The test passes (I ran it: 3 passed), but exact float equality is a habit that breaks on other inputs, and defining the function inside the test file hides how tests import real code.</p>
+<div class="lbl">Fix</div><p>Put calculate_growth in calculator.py and compare floats with approx.</p><pre class="fx">from calculator import calculate_growth
+
+assert calculate_growth(previous, current) == pytest.approx(expected)</pre>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s2">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s2</span><span class="cat">API design</span></header>
+<h3>Make the CRUD example follow HTTP conventions</h3>
+<div class="where">p. 44, Lesson 33 (FastAPI)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">@app.post(&quot;/accounts/{account_id}&quot;)
+def create_account(account_id: str, account: Account):</pre>
+<div class="lbl">Why it matters</div><p>It works (I exercised it with TestClient: 200, 409, 404 and 422 behave as written). But a create returns 200 rather than 201, a client-chosen ID in the path is usually PUT, and revenue=-5 is accepted.</p>
+<div class="lbl">Fix</div><p>Use status_code=201 (or PUT), and validate with Field(ge=0).</p><pre class="fx">from pydantic import BaseModel, Field
+
+class Account(BaseModel):
+    name: str
+    revenue: float = Field(ge=0)
+
+@app.post(&quot;/accounts/{account_id}&quot;, status_code=201)</pre>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s3">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s3</span><span class="cat">Accuracy of wording</span></header>
+<h3>&quot;Structured logging&quot; is described but the example logs plain text</h3>
+<div class="where">p. 34, Lesson 25</div>
+<div class="lbl">Quoted from the book</div><pre class="q">format=&quot;%(asctime)s %(levelname)s %(name)s %(message)s&quot;</pre>
+<div class="lbl">Why it matters</div><p>Structured logs are machine-parseable key/value records (often JSON). The example is good conventional logging.</p>
+<div class="lbl">Fix</div><p>Either call it conventional logging or add a small JSON formatter / extra= fields example.</p>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s4">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s4</span><span class="cat">Pedagogy</span></header>
+<h3>Show the measurement, not just the optimised code</h3>
+<div class="where">p. 35, Lesson 26</div>
+<div class="lbl">Quoted from the book</div><pre class="q"># Replace repeated nested scans with a dictionary index</pre>
+<div class="lbl">Why it matters</div><p>The lesson says to benchmark first but shows no baseline or timing.</p>
+<div class="lbl">Fix</div><p>Add the nested-loop version and a timeit comparison with realistic sizes (e.g. 10,000 accounts).</p>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s5">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s5</span><span class="cat">Pedagogy</span></header>
+<h3>Show that TypedDict is not enforced at runtime</h3>
+<div class="where">p. 36, Lesson 27</div>
+<div class="lbl">Quoted from the book</div><pre class="q">case: CaseRecord = {...&quot;priority&quot;: &quot;High&quot;...}</pre>
+<div class="lbl">Why it matters</div><p>Readers often assume annotations validate data. A one-line demo that {&quot;priority&quot;: &quot;Urgent&quot;} still runs (and mypy flags it) makes the static vs runtime point in the quiz concrete.</p>
+<div class="lbl">Fix</div><p>Add the bad record plus the mypy message, then the same model in Pydantic raising ValidationError.</p>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s6">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s6</span><span class="cat">Idiom</span></header>
+<h3>Mention sum() as the idiomatic alternative to reduce for totals</h3>
+<div class="where">p. 21, Lesson 15</div>
+<div class="lbl">Quoted from the book</div><pre class="q">total = reduce(lambda acc, e: acc + e[&quot;salary&quot;], employees, 0)</pre>
+<div class="lbl">Why it matters</div><p>Correct (I ran it: 415000), but most Python style guides prefer sum(e[&quot;salary&quot;] for e in employees).</p>
+<div class="lbl">Fix</div><p>Keep reduce for teaching, and add one sentence on when to prefer sum/max/min.</p>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s7">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s7</span><span class="cat">Maintainability</span></header>
+<h3>Keep model names in one place</h3>
+<div class="where">pp. 45, 46, 52 (Lessons 34, 35, 38)</div>
+<div class="lbl">Quoted from the book</div><pre class="q">model=&quot;gpt-4.1-mini&quot;   /   model=&quot;text-embedding-3-small&quot;</pre>
+<div class="lbl">Why it matters</div><p>Hosted model names change faster than books are revised.</p>
+<div class="lbl">Fix</div><p>Use a single MODEL/EMBED_MODEL constant read from the environment, and list the tested names and date in a &quot;Tested with&quot; box.</p>
+</article>
+<article class="card sev-suggestion" data-sev="suggestion" id="s8">
+<header><span class="badge suggestion">suggestion</span><span class="fid">s8</span><span class="cat">Book design</span></header>
+<h3>Add a running project and reference material</h3>
+<div class="where">Book-wide</div>
+
+<div class="lbl">Why it matters</div><p>Every lesson invents a new CRM-flavoured project. A single application grown across the 38 lessons (CLI -&gt; modules -&gt; classes -&gt; DB -&gt; API -&gt; RAG -&gt; agent) would show how the pieces connect, which is the preface&#x27;s stated goal. A glossary and index would help with the many acronyms in Phase 4.</p>
+<div class="lbl">Fix</div><p>Define one capstone repo with a tag per phase; add a glossary (RAG, MCP, HyDE, LCEL, ASGI, ...) and an index.</p>
+</article>
+
+<h2 id="lessons">Lesson by lesson</h2>
+<p class="sub">"Ran" means I executed the example exactly as printed (indentation restored from the page images) and compared the output with what the lesson implies. "Read" means I checked it by reading only.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>#</th><th>Lesson</th><th>Pages</th><th>How checked</th><th>Notes</th><th>Findings</th></tr></thead>
+<tbody>
+<tr><td data-l="#">1</td><td data-l="Lesson">Introduction to Python</td><td data-l="Pages">5</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7) with piped input</td><td data-l="Notes">Runs as written. Uses f-strings before Lesson 4 and assumes Python is installed.</td><td data-l="Findings"><a href="#m9">m9</a>, <a href="#M5">M5</a></td></tr>
+<tr><td data-l="#">2</td><td data-l="Lesson">Variables and Data Types</td><td data-l="Pages">6</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct and clear. Good choice to show int(&#x27;15&#x27;) conversion. Fine as is apart from book-wide items.</td><td data-l="Findings">-</td></tr>
+<tr><td data-l="#">3</td><td data-l="Lesson">Operators</td><td data-l="Pages">7</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Example correct (prints 575000.0 True True). Precedence, assignment and identity operators are in the objectives but not shown; quiz Q2/Q3 suffer from the inline-code font problem.</td><td data-l="Findings"><a href="#M6">M6</a>, <a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">4</td><td data-l="Lesson">Input, Output, and Strings</td><td data-l="Pages">8</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7) with piped input</td><td data-l="Notes">Runs. No input validation; empty name raises IndexError.</td><td data-l="Findings"><a href="#m5">m5</a></td></tr>
+<tr><td data-l="#">5</td><td data-l="Lesson">Conditional Statements</td><td data-l="Pages">9</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct. Project mentions location constraints not covered; otherwise nothing to change.</td><td data-l="Findings"><a href="#M14">M14</a></td></tr>
+<tr><td data-l="#">6</td><td data-l="Lesson">Loops</td><td data-l="Pages">10</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct and well chosen (enumerate, zip, while). range() is in the objectives but not used. Nothing else to change.</td><td data-l="Findings">-</td></tr>
+<tr><td data-l="#">7</td><td data-l="Lesson">Advanced Strings and Text Processing</td><td data-l="Pages">11</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Code correct (extracts email, phone, date). Prose and quiz print \\d and \\w with double backslashes.</td><td data-l="Findings"><a href="#M2">M2</a></td></tr>
+<tr><td data-l="#">8</td><td data-l="Lesson">Lists, Tuples, Sets, and Dictionaries</td><td data-l="Pages">12</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct, but the example is all comprehensions, which are taught in Lesson 16. Show plain loops and CRUD methods here instead.</td><td data-l="Findings"><a href="#M5">M5</a></td></tr>
+<tr><td data-l="#">9</td><td data-l="Lesson">Functions</td><td data-l="Pages">13</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Runs (139400.0), but the signature makes calculate_payroll(120000, 3000) return 360,120,000. Type hints used without explanation.</td><td data-l="Findings"><a href="#M3">M3</a>, <a href="#M5">M5</a></td></tr>
+<tr><td data-l="#">10</td><td data-l="Lesson">Exception Handling</td><td data-l="Pages">14</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct; good use of try/except/else/finally. Uses class syntax before Lesson 13; homework needs HTTP knowledge from Lesson 19.</td><td data-l="Findings"><a href="#M5">M5</a></td></tr>
+<tr><td data-l="#">11</td><td data-l="Lesson">File Handling</td><td data-l="Pages">16-17</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7) in an empty directory (writes employee.json, employees.csv)</td><td data-l="Notes">Correct. Reading CSV and chunked processing are objectives but not shown. Homework orphaned on p. 17.</td><td data-l="Findings"><a href="#M16">M16</a>, <a href="#M9">M9</a></td></tr>
+<tr><td data-l="#">12</td><td data-l="Lesson">Modules and Packages</td><td data-l="Pages">18</td><td data-l="How checked">Ran (3.14.7) as two files, math_utils.py and main.py</td><td data-l="Notes">Works (prints 15.0) when run from the same folder. pip advice inconsistent with Appendix A. No package (__init__.py) example despite the objective.</td><td data-l="Findings"><a href="#m8">m8</a></td></tr>
+<tr><td data-l="#">13</td><td data-l="Lesson">Object-Oriented Programming</td><td data-l="Pages">19</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Runs, but the constructor skips the setter&#x27;s validation; negative revenue accepted. classmethod/staticmethod named but not shown.</td><td data-l="Findings"><a href="#M4">M4</a>, <a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">14</td><td data-l="Lesson">Classes, Inheritance, and Polymorphism</td><td data-l="Pages">20</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct ABC + polymorphism example. super(), MRO and composition are in objectives and quiz but not shown.</td><td data-l="Findings"><a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">15</td><td data-l="Lesson">Lambda, map, filter, and reduce</td><td data-l="Pages">21</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct (total 415000).</td><td data-l="Findings"><a href="#s6">s6</a></td></tr>
+<tr><td data-l="#">16</td><td data-l="Lesson">List Comprehensions</td><td data-l="Pages">22</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct and clear; nothing to change other than moving Lesson 8&#x27;s comprehension content here.</td><td data-l="Findings"><a href="#M5">M5</a></td></tr>
+<tr><td data-l="#">17</td><td data-l="Lesson">Iterators and Generators</td><td data-l="Pages">23</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">chunked() correct. read_large_records() defined but never called; no custom iterator class or yield from.</td><td data-l="Findings"><a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">18</td><td data-l="Lesson">Decorators</td><td data-l="Pages">24</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct; good use of wraps and try/finally. A parameterized decorator (retry) would match the objectives. Fine otherwise.</td><td data-l="Findings">-</td></tr>
+<tr><td data-l="#">19</td><td data-l="Lesson">APIs and JSON</td><td data-l="Pages">25</td><td data-l="How checked">Read and syntax-checked only (network)</td><td data-l="Notes">Sound error-handling structure. Token hard-coded as a placeholder. requests is third-party and needs installing.</td><td data-l="Findings"><a href="#m3">m3</a></td></tr>
+<tr><td data-l="#">20</td><td data-l="Lesson">Database Connectivity</td><td data-l="Pages">26-27</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7) twice in an empty directory</td><td data-l="Notes">Works; second run duplicates the row. No rollback or context manager. Homework orphaned on p. 27.</td><td data-l="Findings"><a href="#m2">m2</a>, <a href="#M9">M9</a></td></tr>
+<tr><td data-l="#">21</td><td data-l="Lesson">Advanced OOP and Design Patterns</td><td data-l="Pages">29-30</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct Protocol + dependency injection example. Factory, Observer and Repository not shown. Homework orphaned on p. 30.</td><td data-l="Findings"><a href="#M16">M16</a>, <a href="#M9">M9</a></td></tr>
+<tr><td data-l="#">22</td><td data-l="Lesson">Multithreading and Multiprocessing</td><td data-l="Pages">31</td><td data-l="How checked">Read and syntax-checked only (network)</td><td data-l="Notes">GIL note is accurate and current. No ProcessPoolExecutor or Lock example though both are quizzed; failures not handled.</td><td data-l="Findings"><a href="#m4">m4</a>, <a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">23</td><td data-l="Lesson">Asynchronous Programming</td><td data-l="Pages">32</td><td data-l="How checked">Read and syntax-checked only (network)</td><td data-l="Notes">Correct asyncio.gather usage. Semaphore is quizzed but not shown; httpx needs installing.</td><td data-l="Findings"><a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">24</td><td data-l="Lesson">Testing with pytest</td><td data-l="Pages">33</td><td data-l="How checked">Ran with pytest 8.4.2 on Python 3.13.7: 3 passed</td><td data-l="Notes">Correct. Prefer pytest.approx and importing from a module. No fixture or mock example despite objectives.</td><td data-l="Findings"><a href="#s1">s1</a>, <a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">25</td><td data-l="Lesson">Logging and Debugging</td><td data-l="Pages">34</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct; good lazy %-formatting and logger.exception. Called &#x27;structured&#x27; but is plain text.</td><td data-l="Findings"><a href="#s3">s3</a></td></tr>
+<tr><td data-l="#">26</td><td data-l="Lesson">Performance Optimization</td><td data-l="Pages">35</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct. O(2^n) renders as a black box. No baseline measurement shown.</td><td data-l="Findings"><a href="#m1">m1</a>, <a href="#s4">s4</a></td></tr>
+<tr><td data-l="#">27</td><td data-l="Lesson">Type Hints</td><td data-l="Pages">36</td><td data-l="How checked">Ran (Python 3.14.7, also 3.13.7)</td><td data-l="Notes">Correct. Generics and Protocol appear only in prose here (Protocol was used in Lesson 21).</td><td data-l="Findings"><a href="#s5">s5</a></td></tr>
+<tr><td data-l="#">28</td><td data-l="Lesson">Packaging and Deployment</td><td data-l="Pages">37</td><td data-l="How checked">Read only (Dockerfile and shell commands as comments)</td><td data-l="Notes">Dockerfile content is reasonable but presented as comments; missing venv activation and pyproject.toml example.</td><td data-l="Findings"><a href="#m6">m6</a></td></tr>
+<tr><td data-l="#">29</td><td data-l="Lesson">NumPy</td><td data-l="Pages">39-40</td><td data-l="How checked">Ran on 3.14.7 (numpy 2.5.5) and 3.13.7 (numpy 1.26.4)</td><td data-l="Notes">Correct output (cosine 0.478...). Unused rng. Homework orphaned on p. 40.</td><td data-l="Findings"><a href="#m11">m11</a>, <a href="#M9">M9</a></td></tr>
+<tr><td data-l="#">30</td><td data-l="Lesson">Pandas</td><td data-l="Pages">41</td><td data-l="How checked">Ran (3.13.7, pandas 2.2.3)</td><td data-l="Notes">Correct. Cleaning objectives (missing values, duplicates) not demonstrated.</td><td data-l="Findings"><a href="#M16">M16</a></td></tr>
+<tr><td data-l="#">31</td><td data-l="Lesson">Matplotlib</td><td data-l="Pages">42</td><td data-l="How checked">Ran (3.13.7, matplotlib 3.9.3, Agg backend; PNG written)</td><td data-l="Notes">Correct; uses the recommended fig, ax interface. Nothing to change.</td><td data-l="Findings">-</td></tr>
+<tr><td data-l="#">32</td><td data-l="Lesson">Machine Learning with Scikit-learn</td><td data-l="Pages">43</td><td data-l="How checked">Ran (3.13.7, scikit-learn 1.7.1)</td><td data-l="Notes">Correct; accuracy 0.98 on the built-in dataset. Uses a pipeline and stratified split, which is good practice. (My run printed NumPy matmul RuntimeWarnings from the local BLAS build; not caused by the book&#x27;s code.)</td><td data-l="Findings">-</td></tr>
+<tr><td data-l="#">33</td><td data-l="Lesson">FastAPI</td><td data-l="Pages">44</td><td data-l="How checked">Ran with FastAPI 0.128.2 TestClient (3.13.7)</td><td data-l="Notes">Works as written (200/409/404/422).</td><td data-l="Findings"><a href="#s2">s2</a></td></tr>
+<tr><td data-l="#">34</td><td data-l="Lesson">LLM Integration with OpenAI</td><td data-l="Pages">45</td><td data-l="How checked">Read only (needs API key and network)</td><td data-l="Notes">Code matches the Responses API shape as I know it, but I could not run it. Advanced objectives not demonstrated; SDK version not stated.</td><td data-l="Findings"><a href="#M10">M10</a>, <a href="#s7">s7</a></td></tr>
+<tr><td data-l="#">35</td><td data-l="Lesson">RAG Applications</td><td data-l="Pages">46-47</td><td data-l="How checked">Read only (needs API key; Chroma not run)</td><td data-l="Notes">No generation step, no permission filter, not repeatable. Project/quiz/homework pushed to p. 47.</td><td data-l="Findings"><a href="#M11">M11</a>, <a href="#M9">M9</a></td></tr>
+<tr><td data-l="#">36</td><td data-l="Lesson">LangChain and LangGraph</td><td data-l="Pages">48-49</td><td data-l="How checked">Not verified: my local langgraph 0.6.8 failed to import because of a mismatched langchain_core, an environment problem</td><td data-l="Notes">Graph construction matches the StateGraph/START/END API as documented. LCEL is not shown. Quiz split across pp. 48-49.</td><td data-l="Findings"><a href="#M16">M16</a>, <a href="#M9">M9</a></td></tr>
+<tr><td data-l="#">37</td><td data-l="Lesson">MCP Servers</td><td data-l="Pages">50-51</td><td data-l="How checked">Ran in-process with mcp 1.26.0 (3.13.7); did not start the stdio transport</td><td data-l="Notes">Tool, resource and prompt register and the tool call works. Error returned as data. Homework orphaned on p. 51.</td><td data-l="Findings"><a href="#m7">m7</a>, <a href="#M9">M9</a></td></tr>
+<tr><td data-l="#">38</td><td data-l="Lesson">AI Agents</td><td data-l="Pages">52-53</td><td data-l="How checked">Read only (needs API key)</td><td data-l="Notes">Not a loop; no validation; result never returned to the model. Capstone is very large for one page.</td><td data-l="Findings"><a href="#M12">M12</a>, <a href="#M14">M14</a></td></tr>
+</tbody></table></div>
+<p><strong>Front and back matter.</strong> Cover and preface (unnumbered, PDF pp. 1-2): clear and well written; the preface's promise of an "end-to-end" journey is what C2 measures the book against. p. 2: useful technical note on library churn. pp. 3-4 TOC: see M1. Appendix A (p. 54): see M13 and m8. Appendix B: good checklist. Appendix C (pp. 54-55): sensible official links (I did not open them).</p>
+
+<h2 id="bookwide">Book-wide issues</h2>
+<ul>
+<li><strong>Depth and promise.</strong> The title, cover and p. 2 promise a complete, hands-on journey; the content is closer to a well-organised syllabus. See C2, M14, M16.</li>
+<li><strong>Ordering.</strong> Phase 1 relies on comprehensions, type hints, classes, decorators and f-strings before they are introduced (M5). Phase 2-4 order is good.</li>
+<li><strong>Uneven difficulty.</strong> Lessons jump from "What does print() do?" (Lesson 1) to enterprise-platform projects (Lessons 35-38) with no intermediate scaffolding. The final four lessons need the most expansion and currently get the least space.</li>
+<li><strong>Exercises.</strong> No answer keys, no solutions, no specifications or starter code (M14).</li>
+<li><strong>Dependencies.</strong> Third-party packages (requests, httpx, numpy, pandas, matplotlib, scikit-learn, fastapi, openai, chromadb, langgraph, mcp) are used without install lines or tested versions. Add a "Tested with" box per lesson and a pinned requirements file in the repo.</li>
+<li><strong>Production.</strong> Duplicated TOC labels, blank and orphan pages, 5.6 pt code, non-embedded fonts, a missing glyph, inline code in the body font, incomplete PDF metadata (M1, M6-M9, m1, m10).</li>
+<li><strong>Missing topics.</strong> dataclasses, match, enum, datetime, collections, dunder methods, custom context managers, recursion, installing Python (M15).</li>
+</ul>
+
+<h2 id="plan">Prioritised revision plan</h2>
+<ol>
+<li><strong>Before anything else (blocks release):</strong> create the companion repo with one runnable file or notebook per lesson and a pinned requirements file; fix code rendering so copy-paste keeps indentation (C1). Decide the positioning question in C2.</li>
+<li><strong>Correctness pass (small edits):</strong> M2 regex backslashes, M3 payroll signature, M4 setter bypass, M13 Windows command, m1 glyph, m2 SQLite, m3 token, m4 thread failures, m7 MCP error, m11 unused rng.</li>
+<li><strong>Phase 4 rewrite:</strong> M10, M11, M12 - complete the RAG flow with generation and citations, show structured output/streaming/tool calls, and write a real bounded agent loop with validation. State tested SDK versions (s7).</li>
+<li><strong>Pedagogy pass:</strong> M5 ordering, M16 align examples with objectives and quizzes, M14 project specs and answer key, M15 missing topics, s8 running project.</li>
+<li><strong>Production pass:</strong> M1 TOC, M6 inline code, M7 code size, M8 embedded fonts, M9 pagination, m10 metadata. Re-render and check every page image.</li>
+<li><strong>Polish:</strong> remaining minor items and suggestions (m5, m6, m8, m9, s1-s7).</li>
+</ol>
+
+<h2 id="method">Method and limits</h2>
+<ul>
+<li>Read all 56 pages as text (pdftotext -layout and -raw) and as rendered page images (pdftoppm at 60 dpi, with 130-200 dpi crops of suspect areas). Checked fonts with pdffonts, text sizes with pdftotext -bbox, and TOC page numbers against printed page numbers. Note: the PDF has 56 pages, not 38; the 38 refers to lessons.</li>
+<li>Extracted the 38 code examples; restored indentation where pdftotext's layout mode shifted it (checked against the page images). All 38 parse as valid Python.</li>
+<li>Ran from an empty scratch directory with <code>python3 -I</code>. Python 3.14.7 for standard-library examples (Lessons 1-18, 20, 21, 25-27) and NumPy (29). Python 3.13.7 for third-party examples: pandas 2.2.3 (30), matplotlib 3.9.3 (31), scikit-learn 1.7.1 (32), FastAPI 0.128.2 via TestClient (33), pytest 8.4.2 (24), mcp 1.26.0 in-process without starting the transport (37). The standard-library examples also ran on 3.13.7. No packages were installed and no network calls were made.</li>
+<li><strong>Not run:</strong> Lessons 19, 22, 23 (network calls; syntax-checked only), 28 (Dockerfile and shell commands), 34, 35, 38 (need an OpenAI API key and network; Chroma not run), and 36 (LangGraph would not import in my environment because of a local version mismatch). For these I checked the code by reading and against my knowledge of the libraries' APIs, which may be out of date; please test them against the versions you pin.</li>
+<li>Copy-paste behaviour (C1) was inferred from the PDF text layer, not tested in a PDF viewer.</li>
+<li>I did not open the URLs in Appendix C or check the author biography.</li>
+</ul>
+</main><script>
+(function(){
+  var btns=document.querySelectorAll('.filters button');
+  function apply(sev){
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.f===sev));});
+    var n=0;
+    document.querySelectorAll('.card').forEach(function(c){
+      var show = sev==='all' || c.dataset.sev===sev;
+      c.classList.toggle('hidden', !show); if(show) n++;
+    });
+    document.getElementById('shown').textContent = n + ' shown';
+  }
+  btns.forEach(function(b){b.addEventListener('click', function(){apply(b.dataset.f);});});
+  apply('all');
+})();
+</script></body></html>
